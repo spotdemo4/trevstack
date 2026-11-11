@@ -1,4 +1,5 @@
 import { createChannel } from "@trevrpc/trevrpc-js";
+import { createCompression } from "@trevrpc/trevrpc-js/zstd";
 
 import { session } from "../auth/session.ts";
 import { authInterceptor, sessionMetadata } from "./auth-interceptor.ts";
@@ -16,6 +17,10 @@ export const channel = createChannel(rpcUrl, {
   // not trust.
   serverCertificateHashesUrl: "/trevrpc/certificate-hashes",
   interceptors: [authInterceptor],
+  // Compresses the streams of methods marked COMPRESSION_STREAM, and the
+  // messages of methods marked for compression without a dictionary, with
+  // zstd, which loads as WebAssembly.
+  compression: await createCompression(),
 });
 
 // Every call carries the current session's token as connection metadata. The

@@ -16,6 +16,8 @@ plugins:
 
   - local: protoc-gen-es
     out: web/gen
+    # generate trevrpc/options_pb.ts, which files using TrevRPC's options import
+    include_imports: true
     opt:
       - target=ts
       # import buf.validate from @bufbuild/protovalidate, whose exports need the extension

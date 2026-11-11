@@ -10,6 +10,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
+	_ "trev.zip/llc/trevrpc/trevrpc-go/trevrpcpb"
 	unsafe "unsafe"
 )
 
@@ -24,14 +25,14 @@ var File_cursor_v1_service_proto protoreflect.FileDescriptor
 
 const file_cursor_v1_service_proto_rawDesc = "" +
 	"\n" +
-	"\x17cursor/v1/service.proto\x12\tcursor.v1\x1a\x14cursor/v1/list.proto\x1a\x17cursor/v1/metrics.proto\x1a\x14cursor/v1/send.proto\x1a\x15cursor/v1/share.proto\x1a\x15cursor/v1/track.proto\x1a\x15cursor/v1/watch.proto2\xa3\x05\n" +
+	"\x17cursor/v1/service.proto\x12\tcursor.v1\x1a\x14cursor/v1/list.proto\x1a\x17cursor/v1/metrics.proto\x1a\x14cursor/v1/send.proto\x1a\x15cursor/v1/share.proto\x1a\x15cursor/v1/track.proto\x1a\x15cursor/v1/watch.proto\x1a\x15trevrpc/options.proto2\xc3\x05\n" +
 	"\rCursorService\x127\n" +
-	"\x04Send\x12\x16.cursor.v1.SendRequest\x1a\x17.cursor.v1.SendResponse\x12<\n" +
-	"\x05Watch\x12\x17.cursor.v1.WatchRequest\x1a\x18.cursor.v1.WatchResponse0\x01\x12<\n" +
-	"\x05Track\x12\x17.cursor.v1.TrackRequest\x1a\x18.cursor.v1.TrackResponse(\x01\x12>\n" +
-	"\x05Share\x12\x17.cursor.v1.ShareRequest\x1a\x18.cursor.v1.ShareResponse(\x010\x01\x129\n" +
-	"\x04List\x12\x16.cursor.v1.ListRequest\x1a\x17.cursor.v1.ListResponse0\x01\x12N\n" +
-	"\vListStreams\x12\x1d.cursor.v1.ListStreamsRequest\x1a\x1e.cursor.v1.ListStreamsResponse0\x01\x12@\n" +
+	"\x04Send\x12\x16.cursor.v1.SendRequest\x1a\x17.cursor.v1.SendResponse\x12D\n" +
+	"\x05Watch\x12\x17.cursor.v1.WatchRequest\x1a\x18.cursor.v1.WatchResponse\"\x06\xba\xb8\x1c\x02(\x020\x01\x12<\n" +
+	"\x05Track\x12\x17.cursor.v1.TrackRequest\x1a\x18.cursor.v1.TrackResponse(\x01\x12F\n" +
+	"\x05Share\x12\x17.cursor.v1.ShareRequest\x1a\x18.cursor.v1.ShareResponse\"\x06\xba\xb8\x1c\x02(\x02(\x010\x01\x12A\n" +
+	"\x04List\x12\x16.cursor.v1.ListRequest\x1a\x17.cursor.v1.ListResponse\"\x06\xba\xb8\x1c\x02(\x020\x01\x12V\n" +
+	"\vListStreams\x12\x1d.cursor.v1.ListStreamsRequest\x1a\x1e.cursor.v1.ListStreamsResponse\"\x06\xba\xb8\x1c\x02(\x020\x01\x12@\n" +
 	"\aSummary\x12\x19.cursor.v1.SummaryRequest\x1a\x1a.cursor.v1.SummaryResponse\x12I\n" +
 	"\n" +
 	"TimeSeries\x12\x1c.cursor.v1.TimeSeriesRequest\x1a\x1d.cursor.v1.TimeSeriesResponse\x12@\n" +

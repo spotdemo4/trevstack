@@ -8,6 +8,7 @@ import "cursor/v1/send.proto";
 import "cursor/v1/share.proto";
 import "cursor/v1/track.proto";
 import "cursor/v1/watch.proto";
+import "trevrpc/options.proto";
 
 // Records, streams and analyzes cursor positions shared across all users. Requires a session token.
 //
@@ -19,18 +20,26 @@ service CursorService {
   // Streams every user's cursor events as they happen, starting with the latest position of each
   // open Track and Share stream. Positions are sent to watchers before they are stored. A watcher
   // that falls too far behind fails with resource_exhausted.
-  rpc Watch(WatchRequest) returns (stream WatchResponse);
+  rpc Watch(WatchRequest) returns (stream WatchResponse) {
+    option (trevrpc.method) = {compression: COMPRESSION_STREAM};
+  }
   // Records each position the client streams, then summarizes them once the client ends the stream.
   rpc Track(stream TrackRequest) returns (TrackResponse);
   // Records each position the client streams, while streaming every other stream's cursor events
   // back as Watch does. The call ends when the client ends its half of the stream.
-  rpc Share(stream ShareRequest) returns (stream ShareResponse);
+  rpc Share(stream ShareRequest) returns (stream ShareResponse) {
+    option (trevrpc.method) = {compression: COMPRESSION_STREAM};
+  }
   // Streams one response per matching position, newest first. An empty result sends no messages.
   // Username filtering uses a substring match; coordinate, stream and timestamp bounds are inclusive.
-  rpc List(ListRequest) returns (stream ListResponse);
+  rpc List(ListRequest) returns (stream ListResponse) {
+    option (trevrpc.method) = {compression: COMPRESSION_STREAM};
+  }
   // Streams one response per matching stream, newest first. An empty result sends no messages.
   // Username filtering uses a substring match; timestamp bounds apply to each stream's first position.
-  rpc ListStreams(ListStreamsRequest) returns (stream ListStreamsResponse);
+  rpc ListStreams(ListStreamsRequest) returns (stream ListStreamsResponse) {
+    option (trevrpc.method) = {compression: COMPRESSION_STREAM};
+  }
   // Returns position, stream and user counts and distances for the selected time range.
   // All aggregates are zero when no positions match.
   rpc Summary(SummaryRequest) returns (SummaryResponse);

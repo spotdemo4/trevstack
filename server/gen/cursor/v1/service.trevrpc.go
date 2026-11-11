@@ -80,7 +80,7 @@ func (c *CursorServiceClient) Send(ctx context.Context, request *SendRequest, op
 
 // Watch calls the Watch RPC.
 func (c *CursorServiceClient) Watch(ctx context.Context, request *WatchRequest, options ...trevrpc_go.CallOption) (trevrpc_go.ServerStreamingCall[*WatchResponse], error) {
-	return trevrpc_go.ServerStreaming[*WatchRequest, *WatchResponse](ctx, c.transport, CursorService_Watch_FullMethodName, request, func() *WatchResponse { return &WatchResponse{} }, c.mergedCallOptions(options)...)
+	return trevrpc_go.ServerStreaming[*WatchRequest, *WatchResponse](ctx, c.transport, CursorService_Watch_FullMethodName, request, func() *WatchResponse { return &WatchResponse{} }, c.mergedCallOptions(options, trevrpc_go.WithStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.WithPlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}))...)
 }
 
 // Track calls the Track RPC.
@@ -90,17 +90,17 @@ func (c *CursorServiceClient) Track(ctx context.Context, options ...trevrpc_go.C
 
 // Share calls the Share RPC.
 func (c *CursorServiceClient) Share(ctx context.Context, options ...trevrpc_go.CallOption) (trevrpc_go.BidirectionalStreamingCall[*ShareRequest, *ShareResponse], error) {
-	return trevrpc_go.BidirectionalStreaming[*ShareRequest, *ShareResponse](ctx, c.transport, CursorService_Share_FullMethodName, func() *ShareResponse { return &ShareResponse{} }, c.mergedCallOptions(options)...)
+	return trevrpc_go.BidirectionalStreaming[*ShareRequest, *ShareResponse](ctx, c.transport, CursorService_Share_FullMethodName, func() *ShareResponse { return &ShareResponse{} }, c.mergedCallOptions(options, trevrpc_go.WithStreamCompression(trevrpc_go.StreamCompression{Requests: true, Responses: true}), trevrpc_go.WithPlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}))...)
 }
 
 // List calls the List RPC.
 func (c *CursorServiceClient) List(ctx context.Context, request *ListRequest, options ...trevrpc_go.CallOption) (trevrpc_go.ServerStreamingCall[*ListResponse], error) {
-	return trevrpc_go.ServerStreaming[*ListRequest, *ListResponse](ctx, c.transport, CursorService_List_FullMethodName, request, func() *ListResponse { return &ListResponse{} }, c.mergedCallOptions(options)...)
+	return trevrpc_go.ServerStreaming[*ListRequest, *ListResponse](ctx, c.transport, CursorService_List_FullMethodName, request, func() *ListResponse { return &ListResponse{} }, c.mergedCallOptions(options, trevrpc_go.WithStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.WithPlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}))...)
 }
 
 // ListStreams calls the ListStreams RPC.
 func (c *CursorServiceClient) ListStreams(ctx context.Context, request *ListStreamsRequest, options ...trevrpc_go.CallOption) (trevrpc_go.ServerStreamingCall[*ListStreamsResponse], error) {
-	return trevrpc_go.ServerStreaming[*ListStreamsRequest, *ListStreamsResponse](ctx, c.transport, CursorService_ListStreams_FullMethodName, request, func() *ListStreamsResponse { return &ListStreamsResponse{} }, c.mergedCallOptions(options)...)
+	return trevrpc_go.ServerStreaming[*ListStreamsRequest, *ListStreamsResponse](ctx, c.transport, CursorService_ListStreams_FullMethodName, request, func() *ListStreamsResponse { return &ListStreamsResponse{} }, c.mergedCallOptions(options, trevrpc_go.WithStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.WithPlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}))...)
 }
 
 // Summary calls the Summary RPC.
@@ -127,11 +127,11 @@ func (c *CursorServiceClient) TopUsers(ctx context.Context, request *TopUsersReq
 func RegisterCursorServiceServer(server *trevrpc_go.Server, implementation CursorServiceServer) {
 	methods := File_cursor_v1_service_proto.Services().ByName("CursorService").Methods()
 	trevrpc_go.RegisterUnary[*SendRequest, *SendResponse](server, CursorService_Send_FullMethodName, func() *SendRequest { return &SendRequest{} }, implementation.Send, trevrpc_go.RouteMethodDescriptor(methods.ByName("Send")))
-	trevrpc_go.RegisterServerStreaming[*WatchRequest, *WatchResponse](server, CursorService_Watch_FullMethodName, func() *WatchRequest { return &WatchRequest{} }, implementation.Watch, trevrpc_go.RouteMethodDescriptor(methods.ByName("Watch")))
+	trevrpc_go.RegisterServerStreaming[*WatchRequest, *WatchResponse](server, CursorService_Watch_FullMethodName, func() *WatchRequest { return &WatchRequest{} }, implementation.Watch, trevrpc_go.RouteStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.RoutePlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}), trevrpc_go.RouteMethodDescriptor(methods.ByName("Watch")))
 	trevrpc_go.RegisterClientStreaming[*TrackRequest, *TrackResponse](server, CursorService_Track_FullMethodName, func() *TrackRequest { return &TrackRequest{} }, implementation.Track, trevrpc_go.RouteMethodDescriptor(methods.ByName("Track")))
-	trevrpc_go.RegisterBidirectionalStreaming[*ShareRequest, *ShareResponse](server, CursorService_Share_FullMethodName, func() *ShareRequest { return &ShareRequest{} }, implementation.Share, trevrpc_go.RouteMethodDescriptor(methods.ByName("Share")))
-	trevrpc_go.RegisterServerStreaming[*ListRequest, *ListResponse](server, CursorService_List_FullMethodName, func() *ListRequest { return &ListRequest{} }, implementation.List, trevrpc_go.RouteMethodDescriptor(methods.ByName("List")))
-	trevrpc_go.RegisterServerStreaming[*ListStreamsRequest, *ListStreamsResponse](server, CursorService_ListStreams_FullMethodName, func() *ListStreamsRequest { return &ListStreamsRequest{} }, implementation.ListStreams, trevrpc_go.RouteMethodDescriptor(methods.ByName("ListStreams")))
+	trevrpc_go.RegisterBidirectionalStreaming[*ShareRequest, *ShareResponse](server, CursorService_Share_FullMethodName, func() *ShareRequest { return &ShareRequest{} }, implementation.Share, trevrpc_go.RouteStreamCompression(trevrpc_go.StreamCompression{Requests: true, Responses: true}), trevrpc_go.RoutePlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}), trevrpc_go.RouteMethodDescriptor(methods.ByName("Share")))
+	trevrpc_go.RegisterServerStreaming[*ListRequest, *ListResponse](server, CursorService_List_FullMethodName, func() *ListRequest { return &ListRequest{} }, implementation.List, trevrpc_go.RouteStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.RoutePlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}), trevrpc_go.RouteMethodDescriptor(methods.ByName("List")))
+	trevrpc_go.RegisterServerStreaming[*ListStreamsRequest, *ListStreamsResponse](server, CursorService_ListStreams_FullMethodName, func() *ListStreamsRequest { return &ListStreamsRequest{} }, implementation.ListStreams, trevrpc_go.RouteStreamCompression(trevrpc_go.StreamCompression{Requests: false, Responses: true}), trevrpc_go.RoutePlainCompression(trevrpc_go.PlainCompression{Requests: true, Responses: true}), trevrpc_go.RouteMethodDescriptor(methods.ByName("ListStreams")))
 	trevrpc_go.RegisterUnary[*SummaryRequest, *SummaryResponse](server, CursorService_Summary_FullMethodName, func() *SummaryRequest { return &SummaryRequest{} }, implementation.Summary, trevrpc_go.RouteMethodDescriptor(methods.ByName("Summary")))
 	trevrpc_go.RegisterUnary[*TimeSeriesRequest, *TimeSeriesResponse](server, CursorService_TimeSeries_FullMethodName, func() *TimeSeriesRequest { return &TimeSeriesRequest{} }, implementation.TimeSeries, trevrpc_go.RouteMethodDescriptor(methods.ByName("TimeSeries")))
 	trevrpc_go.RegisterUnary[*HeatmapRequest, *HeatmapResponse](server, CursorService_Heatmap_FullMethodName, func() *HeatmapRequest { return &HeatmapRequest{} }, implementation.Heatmap, trevrpc_go.RouteMethodDescriptor(methods.ByName("Heatmap")))

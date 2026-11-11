@@ -124,7 +124,7 @@ where
 {
     /// Calls the `Watch` RPC when the returned call is awaited.
     pub fn watch(&self, request: &WatchRequest) -> ::trevrpc::client::Call<'_, T, ::trevrpc::client::call::ServerStreaming<WatchRequest, WatchResponse>> {
-        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::WATCH, request, self.default_options.clone()).message_types("cursor.v1.WatchRequest", "cursor.v1.WatchResponse")
+        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::WATCH, request, self.default_options.clone()).message_types("cursor.v1.WatchRequest", "cursor.v1.WatchResponse").compress_stream(::trevrpc::CompressStream::RESPONSES).compress(::trevrpc::CompressMessages::BOTH)
     }
 
     /// Calls the `Track` RPC when the returned call is awaited.
@@ -134,17 +134,17 @@ where
 
     /// Calls the `Share` RPC when the returned call is awaited.
     pub fn share(&self) -> ::trevrpc::client::Call<'_, T, ::trevrpc::client::call::BidirectionalStreaming<ShareRequest, ShareResponse>> {
-        ::trevrpc::client::bidirectional_streaming(&self.transport, cursor_service_paths::SHARE, self.default_options.clone()).message_types("cursor.v1.ShareRequest", "cursor.v1.ShareResponse")
+        ::trevrpc::client::bidirectional_streaming(&self.transport, cursor_service_paths::SHARE, self.default_options.clone()).message_types("cursor.v1.ShareRequest", "cursor.v1.ShareResponse").compress_stream(::trevrpc::CompressStream::BOTH).compress(::trevrpc::CompressMessages::BOTH)
     }
 
     /// Calls the `List` RPC when the returned call is awaited.
     pub fn list(&self, request: &ListRequest) -> ::trevrpc::client::Call<'_, T, ::trevrpc::client::call::ServerStreaming<ListRequest, ListResponse>> {
-        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::LIST, request, self.default_options.clone()).message_types("cursor.v1.ListRequest", "cursor.v1.ListResponse")
+        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::LIST, request, self.default_options.clone()).message_types("cursor.v1.ListRequest", "cursor.v1.ListResponse").compress_stream(::trevrpc::CompressStream::RESPONSES).compress(::trevrpc::CompressMessages::BOTH)
     }
 
     /// Calls the `ListStreams` RPC when the returned call is awaited.
     pub fn list_streams(&self, request: &ListStreamsRequest) -> ::trevrpc::client::Call<'_, T, ::trevrpc::client::call::ServerStreaming<ListStreamsRequest, ListStreamsResponse>> {
-        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::LIST_STREAMS, request, self.default_options.clone()).message_types("cursor.v1.ListStreamsRequest", "cursor.v1.ListStreamsResponse")
+        ::trevrpc::client::server_streaming(&self.transport, cursor_service_paths::LIST_STREAMS, request, self.default_options.clone()).message_types("cursor.v1.ListStreamsRequest", "cursor.v1.ListStreamsResponse").compress_stream(::trevrpc::CompressStream::RESPONSES).compress(::trevrpc::CompressMessages::BOTH)
     }
 
 }
@@ -170,7 +170,7 @@ where
 
     {
         let service = ::std::sync::Arc::clone(&service);
-        server.route_streaming_with_options(cursor_service_paths::WATCH, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.WatchRequest", "cursor.v1.WatchResponse").with_method_options(b""), move |context, body, _request_stream| {
+        server.route_streaming_with_options(cursor_service_paths::WATCH, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.WatchRequest", "cursor.v1.WatchResponse").with_compress_stream(::trevrpc::CompressStream::RESPONSES).with_compress(::trevrpc::CompressMessages::BOTH).with_method_options(b"\xba\xb8\x1c\x02(\x02"), move |context, body, _request_stream| {
             let service = ::std::sync::Arc::clone(&service);
             async move {
                 let request = <WatchRequest as ::prost::Message>::decode(body.as_slice())?;
@@ -194,7 +194,7 @@ where
 
     {
         let service = ::std::sync::Arc::clone(&service);
-        server.route_streaming_with_options(cursor_service_paths::SHARE, ::trevrpc::RpcKind::BidirectionalStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ShareRequest", "cursor.v1.ShareResponse").with_method_options(b""), move |context, _body, request_stream| {
+        server.route_streaming_with_options(cursor_service_paths::SHARE, ::trevrpc::RpcKind::BidirectionalStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ShareRequest", "cursor.v1.ShareResponse").with_compress_stream(::trevrpc::CompressStream::BOTH).with_compress(::trevrpc::CompressMessages::BOTH).with_method_options(b"\xba\xb8\x1c\x02(\x02"), move |context, _body, request_stream| {
             let service = ::std::sync::Arc::clone(&service);
             async move {
                 let requests = ::trevrpc::stream::decode::<ShareRequest>(request_stream);
@@ -206,7 +206,7 @@ where
 
     {
         let service = ::std::sync::Arc::clone(&service);
-        server.route_streaming_with_options(cursor_service_paths::LIST, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ListRequest", "cursor.v1.ListResponse").with_method_options(b""), move |context, body, _request_stream| {
+        server.route_streaming_with_options(cursor_service_paths::LIST, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ListRequest", "cursor.v1.ListResponse").with_compress_stream(::trevrpc::CompressStream::RESPONSES).with_compress(::trevrpc::CompressMessages::BOTH).with_method_options(b"\xba\xb8\x1c\x02(\x02"), move |context, body, _request_stream| {
             let service = ::std::sync::Arc::clone(&service);
             async move {
                 let request = <ListRequest as ::prost::Message>::decode(body.as_slice())?;
@@ -218,7 +218,7 @@ where
 
     {
         let service = ::std::sync::Arc::clone(&service);
-        server.route_streaming_with_options(cursor_service_paths::LIST_STREAMS, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ListStreamsRequest", "cursor.v1.ListStreamsResponse").with_method_options(b""), move |context, body, _request_stream| {
+        server.route_streaming_with_options(cursor_service_paths::LIST_STREAMS, ::trevrpc::RpcKind::ServerStreaming, ::trevrpc::server::RouteOptions::new().with_message_types("cursor.v1.ListStreamsRequest", "cursor.v1.ListStreamsResponse").with_compress_stream(::trevrpc::CompressStream::RESPONSES).with_compress(::trevrpc::CompressMessages::BOTH).with_method_options(b"\xba\xb8\x1c\x02(\x02"), move |context, body, _request_stream| {
             let service = ::std::sync::Arc::clone(&service);
             async move {
                 let request = <ListStreamsRequest as ::prost::Message>::decode(body.as_slice())?;
