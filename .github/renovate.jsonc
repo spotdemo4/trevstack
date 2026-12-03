@@ -5,7 +5,7 @@
   "onboarding": false,
   "requireConfig": "ignored",
   "platform": "github",
-  "repositories": ["spotdemo4/trevstack"],
+  "repositories": ["trev-zip/trevstack"],
   "allowedCommands": [
     "^nix run \\.#update-buf-deps$",
     "^nix run \\.#update-go-deps$",
