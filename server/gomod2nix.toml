@@ -309,12 +309,12 @@ cachePackages = [
     hash = 'sha256-xaxHnTKIZt1cHK5ZqTuSTOt5RNSjQB37GlrIgEGBskM='
 
   [mod.'github.com/quic-go/quic-go']
-    version = 'v0.64.1'
-    hash = 'sha256-lbt3F0zedf5iGYOTkNknGsrSQClxWy+/1i5GnmWgCI4='
+    version = 'v0.66.0'
+    hash = 'sha256-WzAvasnCbPzIJSToutLtl8ZEYC2UFX/vawXZqmb8Kw0='
 
   [mod.'github.com/quic-go/webtransport-go']
-    version = 'v0.13.0'
-    hash = 'sha256-fl+X0Vy7SqCximk9bv63sr8KWdARxSgtQNV6K0d8Q2c='
+    version = 'v0.14.0'
+    hash = 'sha256-+GVaN2gTjbnevilxXtUt3P9hSAndoYXBEaV4mHbyz4o='
 
   [mod.'go.opentelemetry.io/auto/sdk']
     version = 'v1.2.1'
@@ -453,16 +453,16 @@ cachePackages = [
     hash = 'sha256-MKd0AdkWEe2A79mGPzOY5I76nMqTsGJKQNPJOKyOwkQ='
 
   [mod.'trev.zip/llc/trevrpc/trevrpc-go']
-    version = 'v1.13.0'
-    hash = 'sha256-buozomRFPj5xBFfSxQyPXmZbMmBVCiEAtD8dH9AquEE='
+    version = 'v1.14.1'
+    hash = 'sha256-ir0HVTCTpTxwJqNiLuA6ukAoEP7m+/Fb5+j6IrWYGgI='
 
   [mod.'trev.zip/llc/trevrpc/trevrpc-go/oteltrevrpc']
-    version = 'v1.13.0'
-    hash = 'sha256-aIjRb7SzXVKd3oBQDv/YCb4XhuSVCKN/dcuZY5MacSA='
+    version = 'v1.13.2'
+    hash = 'sha256-i5dHNO7X0zU4+du/JTUJwG6FuWeVI0jZr51gpFLMv48='
 
   [mod.'trev.zip/llc/trevrpc/trevrpc-go/protovalidatetrevrpc']
-    version = 'v1.13.0'
-    hash = 'sha256-KupC3tWrVkSNm/GXku3SxMyrEPOA6wGE0OZm9EIEd5w='
+    version = 'v1.13.2'
+    hash = 'sha256-X8HReYXYWeYbir6JJyPvYMv52yGCy3xntEgG7TeduyA='
 
   [mod.'trev.zip/llc/trevrpc/trevrpc-go/qmux']
     version = 'v1.13.0'

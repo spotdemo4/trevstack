@@ -18,9 +18,9 @@ require (
 	go.opentelemetry.io/otel/sdk/metric v1.47.0
 	golang.org/x/crypto v0.59.0
 	google.golang.org/protobuf v1.36.12
-	trev.zip/llc/trevrpc/trevrpc-go v1.13.0
-	trev.zip/llc/trevrpc/trevrpc-go/oteltrevrpc v1.13.0
-	trev.zip/llc/trevrpc/trevrpc-go/protovalidatetrevrpc v1.13.0
+	trev.zip/llc/trevrpc/trevrpc-go v1.14.1
+	trev.zip/llc/trevrpc/trevrpc-go/oteltrevrpc v1.13.2
+	trev.zip/llc/trevrpc/trevrpc-go/protovalidatetrevrpc v1.13.2
 )
 
 require (
@@ -46,8 +46,8 @@ require (
 	github.com/prometheus/otlptranslator v1.0.0 // indirect
 	github.com/prometheus/procfs v0.22.0 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
-	github.com/quic-go/quic-go v0.64.1 // indirect
-	github.com/quic-go/webtransport-go v0.13.0 // indirect
+	github.com/quic-go/quic-go v0.66.0 // indirect
+	github.com/quic-go/webtransport-go v0.14.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/contrib/bridges/prometheus v0.72.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.23.0 // indirect

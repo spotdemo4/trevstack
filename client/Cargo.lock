@@ -1721,9 +1721,9 @@ dependencies = [
 
 [[package]]
 name = "trevrpc"
-version = "1.13.0"
+version = "1.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "652d62585f90ae8ef272022a85d515141e7121b0cc840721c1dd57e40f2e53bf"
+checksum = "96ce383f56303de004466a3e17def8bfb348aa7858ae4f952944ce4306af7d0a"
 dependencies = [
  "async-trait",
  "bytes",
@@ -1740,6 +1740,7 @@ dependencies = [
  "quinn",
  "quinn-proto",
  "ring",
+ "socket2",
  "tokio",
  "tokio-rustls",
  "tower-service",

@@ -136,16 +136,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795414427,
-        "narHash": "sha256-9smCXvLbNCpVEUWrS8HUpkIqeTte0M1IjVAkRIWl12M=",
-        "ref": "refs/tags/v1.13.0",
-        "rev": "eb6cc0816ca96f6b5eb3fca41b6f9595bdf94c94",
-        "revCount": 1151,
+        "lastModified": 1796324578,
+        "narHash": "sha256-d4/iLbFmUy3kPZtXqFZBBwZg9Xv970dyjKDnEzRbUvY=",
+        "ref": "refs/tags/v1.14.1",
+        "rev": "7b3771c6abcf64e2bbcd310ae597140bd26bb376",
+        "revCount": 1239,
         "type": "git",
         "url": "https://trev.zip/llc/TrevRPC.git"
       },
       "original": {
-        "ref": "refs/tags/v1.13.0",
+        "ref": "refs/tags/v1.14.1",
         "type": "git",
         "url": "https://trev.zip/llc/TrevRPC.git"
       }
