@@ -12,6 +12,7 @@
     "^nix run \\.#update-go-deps$",
     "^nix run \\.#update-android-deps$"
   ],
+  "allowedUnsafeExecutions": ["gradleWrapper"], // android/gradlew updates the wrapper checksum and lock files
 
   // repository
   "extends": ["config:recommended"],

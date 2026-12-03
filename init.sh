@@ -952,6 +952,7 @@ remove_android() {
     sed_inplace "$((rule_line - 1)),$((rule_line + 7))d" "$provider_directory/renovate.jsonc"
     sed_inplace \
       -e '/^    "\^nix run \\\\\.#update-android-deps\$"$/d' \
+      -e '/^  "allowedUnsafeExecutions": \["gradleWrapper"\],/d' \
       -e 's/^\(    "\^nix run \\\\\.#update-go-deps\$"\),$/\1/' \
       -e '/^        "zip\.trev\.trevrpc:\*\*",$/d' \
       "$provider_directory/renovate.jsonc"
