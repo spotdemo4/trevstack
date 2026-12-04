@@ -8,7 +8,6 @@
   "editor.semanticHighlighting.enabled": true,
 
   "explorer.fileNesting.patterns": {
-    ".envrc.project": ".envrc",
     "buf.yaml": "buf.gen.yaml,buf.lock",
     "flake.nix": "flake.lock,treefmt.toml",
     "README.md": "*.md,LICENSE",

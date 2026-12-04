@@ -389,6 +389,8 @@ test_gitea() (
 test_t3_worktree_setup() (
   local cmd root=$tmp/t3/root worktree=$tmp/t3/worktree
   cmd=$(jq -r '.scripts[] | select(.runOnWorktreeCreate) | .command' "$template/t3.json")
+  assert_eq "$(jq '.scripts[] | select(.runOnWorktreeCreate) | .async' "$template/t3.json")" false \
+    'agents wait for the worktree setup script'
   mkdir -p "$tmp/t3/bin"
   printf '#!%s\nprintf "%%s\\n" "$*" >>"$PWD/direnv.log"\n' "$BASH" >"$tmp/t3/bin/direnv"
   chmod +x "$tmp/t3/bin/direnv"
@@ -396,36 +398,34 @@ test_t3_worktree_setup() (
   setup_worktree() {
     rm -rf "$root" "$worktree"
     mkdir -p "$root" "$worktree"
-    cp "$template/.envrc.project" "$worktree"
   }
   run_setup() {
     (cd "$worktree" && T3CODE_PROJECT_ROOT=$root PATH=$tmp/t3/bin:$PATH sh -c "$cmd") || fail 't3.json worktree setup failed'
     assert_eq "$(cat "$worktree/direnv.log")" $'allow\nexec . true' 'direnv calls'
   }
 
-  # The project root has no .envrc or .env, as after init.sh
+  # The project root has no .env or .envrc.local, as after init.sh
   setup_worktree
   run_setup
-  assert_eq "$(readlink "$worktree/.envrc")" .envrc.project '.envrc target without a root .envrc'
-  assert_missing "$worktree/.env"
+  assert_missing "$worktree/.env" "$worktree/.envrc.local"
 
-  # The project root's .envrc and .env are copied
+  # The project root's .env and .envrc.local are copied
   setup_worktree
-  printf 'use flake\n' >"$root/.envrc"
   printf 'KEY=value\n' >"$root/.env"
+  printf 'export KEY=value\n' >"$root/.envrc.local"
   run_setup
-  assert_eq "$(cat "$worktree/.envrc")" 'use flake' '.envrc copied from the root'
   assert_eq "$(cat "$worktree/.env")" KEY=value '.env copied from the root'
+  assert_eq "$(cat "$worktree/.envrc.local")" 'export KEY=value' '.envrc.local copied from the root'
 
   # Existing files in the worktree are kept
   setup_worktree
-  printf 'use flake\n' >"$root/.envrc"
   printf 'KEY=value\n' >"$root/.env"
-  printf 'dotenv\n' >"$worktree/.envrc"
+  printf 'export KEY=value\n' >"$root/.envrc.local"
   printf 'KEY=other\n' >"$worktree/.env"
+  printf 'export KEY=other\n' >"$worktree/.envrc.local"
   run_setup
-  assert_eq "$(cat "$worktree/.envrc")" dotenv 'existing .envrc'
   assert_eq "$(cat "$worktree/.env")" KEY=other 'existing .env'
+  assert_eq "$(cat "$worktree/.envrc.local")" 'export KEY=other' 'existing .envrc.local'
 )
 
 test_rollback() (
