@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -137,6 +138,10 @@ private fun PadCanvas(
                     }
                 },
     ) {
+        // under every marker, so no trail hides a cursor
+        for (cursor in cursors.byStream.values) {
+            trail(cursor.trail, colors[colorIndex(cursor.username, colors.size)])
+        }
         for (cursor in cursors.byStream.values) {
             val color = colors[colorIndex(cursor.username, colors.size)]
             marker(cursor.position, cursor.username, color, filled = true, textMeasurer, label)
@@ -144,6 +149,25 @@ private fun PadCanvas(
         touch?.let { marker(it, "you", own, filled = false, textMeasurer, label) }
     }
 }
+
+/** A line through a cursor's latest positions, fading out towards the oldest, as in the web app. */
+private fun DrawScope.trail(
+    positions: List<Position>,
+    color: Color,
+) {
+    val width = 2.dp.toPx()
+    for (index in 1 until positions.size) {
+        drawLine(
+            color.copy(alpha = color.alpha * index / positions.size),
+            offset(positions[index - 1]),
+            offset(positions[index]),
+            strokeWidth = width,
+            cap = StrokeCap.Round,
+        )
+    }
+}
+
+private fun DrawScope.offset(position: Position) = Offset((position.x * size.width).toFloat(), (position.y * size.height).toFloat())
 
 private fun DrawScope.marker(
     position: Position,
@@ -154,7 +178,7 @@ private fun DrawScope.marker(
     style: TextStyle,
 ) {
     val radius = 8.dp.toPx()
-    val center = Offset((position.x * size.width).toFloat(), (position.y * size.height).toFloat())
+    val center = offset(position)
     if (filled) {
         drawCircle(color, radius, center)
     } else {
@@ -173,6 +197,8 @@ private fun PadScreenPreview() {
     val now = TimeSource.Monotonic.markNow()
     val cursors =
         Cursors()
+            .apply(CursorEvent.Moved(1, "alice", Position(0.1, 0.4)), now)
+            .apply(CursorEvent.Moved(1, "alice", Position(0.18, 0.33)), now)
             .apply(CursorEvent.Moved(1, "alice", Position(0.25, 0.3)), now)
             .apply(CursorEvent.Moved(2, "bob", Position(0.7, 0.6)), now)
     StackTheme(dynamicColor = false) {

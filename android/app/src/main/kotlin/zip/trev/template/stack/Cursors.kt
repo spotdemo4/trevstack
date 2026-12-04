@@ -11,6 +11,9 @@ import kotlin.time.TimeMark
 /** How long a cursor stays on the pad without moving, as in the command-line client. */
 val IDLE_TIMEOUT: Duration = 10.seconds
 
+/** How many positions each cursor's trail keeps, including the current one, as in the web app. */
+const val TRAIL_LENGTH = 24
+
 /**
  * A position on the pad, as fractions of its width and height from its top-left corner, so every
  * client shows it in the same place whatever its size.
@@ -77,22 +80,34 @@ sealed interface CursorEvent {
 /** Another stream's cursor on the pad. */
 data class RemoteCursor(
     val username: String,
-    val position: Position,
+    /** The latest positions, oldest first, ending with the current one. */
+    val trail: List<Position>,
     val moved: TimeMark,
-)
+) {
+    val position: Position get() = trail.last()
+}
 
 /** The cursors on the pad, by stream ID. */
 data class Cursors(
     val byStream: Map<Long, RemoteCursor> = emptyMap(),
 ) {
-    /** Moves the cursor of a [CursorEvent.Moved] event's stream to [now], or removes an ended one. */
+    /**
+     * Moves the cursor of a [CursorEvent.Moved] event's stream at [now], adding the position to its
+     * trail, or removes an ended one.
+     */
     fun apply(
         event: CursorEvent,
         now: TimeMark,
     ): Cursors =
         when (event) {
-            is CursorEvent.Moved -> Cursors(byStream + (event.streamId to RemoteCursor(event.username, event.position, now)))
-            is CursorEvent.Ended -> Cursors(byStream - event.streamId)
+            is CursorEvent.Moved -> {
+                val trail = byStream[event.streamId]?.trail.orEmpty().takeLast(TRAIL_LENGTH - 1) + event.position
+                Cursors(byStream + (event.streamId to RemoteCursor(event.username, trail, now)))
+            }
+
+            is CursorEvent.Ended -> {
+                Cursors(byStream - event.streamId)
+            }
         }
 
     /** Removes the cursors that have not moved for [IDLE_TIMEOUT]. */

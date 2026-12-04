@@ -10,6 +10,9 @@ import java.net.URISyntaxException
 class ServiceUrl private constructor(
     /** The URL in canonical form, such as `https://localhost:8080`. */
     val origin: String,
+    /** The host, lowercase, with an IPv6 address in brackets, such as `[::1]`. */
+    val host: String,
+    val port: Int,
 ) {
     override fun equals(other: Any?): Boolean = other is ServiceUrl && other.origin == origin
 
@@ -44,7 +47,7 @@ class ServiceUrl private constructor(
             require(uri.rawFragment == null) { "server URL must not contain a fragment" }
             val port = if (uri.port == -1) DEFAULT_PORT else uri.port
             require(port in 1..MAX_PORT) { "server URL has an invalid port" }
-            return ServiceUrl("https://$host:$port")
+            return ServiceUrl("https://$host:$port", host, port)
         }
     }
 }

@@ -40,6 +40,11 @@ class StackClient(
             .Builder(context.applicationContext)
             .enableQuic(true)
             .enableHttp2(true)
+            // Without the hint, Cronet only learns of HTTP/3 from the Alt-Svc header of its first
+            // response, and calls started on that HTTP/2 connection, such as the Watch stream
+            // right after signing in, stay on it. The server takes HTTP/3 on its TCP port number.
+            // See https://trev.zip/llc/TrevRPC/issues/846.
+            .addQuicHint(url.host, url.port, url.port)
             .build()
     private val executor: ExecutorService = Executors.newSingleThreadExecutor()
     private val channel: RpcChannel = CronetRpcChannel.create(engine, url.origin, executor)

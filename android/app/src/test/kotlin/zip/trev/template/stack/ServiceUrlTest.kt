@@ -14,6 +14,16 @@ class ServiceUrlTest {
     }
 
     @Test
+    fun splitsHostsAndPorts() {
+        val url = ServiceUrl.parse("HTTPS://Example.com")
+        assertEquals("example.com", url.host)
+        assertEquals(443, url.port)
+        val ipv6 = ServiceUrl.parse("https://[::1]:8080")
+        assertEquals("[::1]", ipv6.host)
+        assertEquals(8080, ipv6.port)
+    }
+
+    @Test
     fun rejectsOtherUrls() {
         for (url in listOf(
             "",

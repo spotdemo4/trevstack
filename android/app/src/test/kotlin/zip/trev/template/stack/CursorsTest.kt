@@ -59,6 +59,25 @@ class CursorsTest {
     }
 
     @Test
+    fun keepsTrails() {
+        val now = TestTimeSource().markNow()
+        var cursors = Cursors().apply(CursorEvent.Moved(1, "alice", Position(0.0, 0.0)), now)
+        assertEquals(listOf(Position(0.0, 0.0)), cursors.byStream.getValue(1).trail)
+        for (step in 1..TRAIL_LENGTH) {
+            cursors = cursors.apply(CursorEvent.Moved(1, "alice", Position(step / 100.0, 0.0)), now)
+        }
+        val trail = cursors.byStream.getValue(1).trail
+        assertEquals((1..TRAIL_LENGTH).map { Position(it / 100.0, 0.0) }, trail)
+        assertEquals(trail.last(), cursors.byStream.getValue(1).position)
+        // a stream that ends and is seen again starts a new trail
+        val restarted =
+            cursors
+                .apply(CursorEvent.Ended(1), now)
+                .apply(CursorEvent.Moved(1, "alice", Position(0.5, 0.5)), now)
+        assertEquals(listOf(Position(0.5, 0.5)), restarted.byStream.getValue(1).trail)
+    }
+
+    @Test
     fun expiresIdleCursors() {
         val time = TestTimeSource()
         val cursors = Cursors().apply(CursorEvent.Moved(1, "alice", Position(0.1, 0.1)), time.markNow())
